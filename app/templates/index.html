@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 style="margin-bottom:16px;">All Students ({{ students|length }})</h2>
+
+{% if students %}
+<table>
+    <thead>
+        <tr><th>Name</th><th>Email</th><th>Course</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.course }}</td>
+            <td>
+                <a href="{{ url_for('main.edit', id=s.id) }}" class="btn btn-edit">Edit</a>
+                <form action="{{ url_for('main.delete', id=s.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this student?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No students yet. <a href="{{ url_for('main.create') }}">Add one</a>.</p>
+{% endif %}
+{% endblock %}

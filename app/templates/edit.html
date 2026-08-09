@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 style="margin-bottom:16px;">Edit Student</h2>
+<form method="POST" style="max-width:500px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+    <label>Full Name</label>
+    <input type="text" name="name" value="{{ student.name }}" required>
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{ student.email }}" required>
+
+    <label>Course</label>
+    <input type="text" name="course" value="{{ student.course }}" required>
+
+    <button type="submit" class="btn btn-primary">Update Student</button>
+    <a href="{{ url_for('main.index') }}" style="margin-left:10px;">Cancel</a>
+</form>
+{% endblock %}
